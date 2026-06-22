@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    margin: 0;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #FAF9F6;
+    color: #1C1C1C;
+}
+
+h1, h2, h3, h4, .font-display {
+    font-family: 'Manrope', system-ui, sans-serif;
+    letter-spacing: -0.01em;
+}
+
+code, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+@layer base {
+    :root {
+        --background: 40 25% 97%;
+        --foreground: 0 0% 11%;
+        --card: 0 0% 100%;
+        --card-foreground: 0 0% 11%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 0 0% 11%;
+        --primary: 14 70% 59%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 154 41% 30%;
+        --secondary-foreground: 0 0% 100%;
+        --muted: 40 14% 95%;
+        --muted-foreground: 0 0% 36%;
+        --accent: 14 80% 95%;
+        --accent-foreground: 14 70% 30%;
+        --destructive: 354 95% 43%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 40 12% 88%;
+        --input: 40 12% 88%;
+        --ring: 14 70% 59%;
+        --radius: 0.5rem;
+        --chart-1: 14 70% 59%;
+        --chart-2: 154 41% 30%;
+        --chart-3: 200 50% 40%;
+        --chart-4: 36 85% 60%;
+        --chart-5: 340 60% 55%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+/* Custom utilities */
+.pulse-dot {
+    box-shadow: 0 0 0 0 rgba(45, 106, 79, 0.6);
+    animation: pulse-ring 2s infinite;
+}
+.pulse-dot-offline {
+    box-shadow: 0 0 0 0 rgba(217, 4, 41, 0.6);
+    animation: pulse-ring-red 2s infinite;
+}
+@keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgba(45, 106, 79, 0.6); }
+    70% { box-shadow: 0 0 0 8px rgba(45, 106, 79, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(45, 106, 79, 0); }
+}
+@keyframes pulse-ring-red {
+    0% { box-shadow: 0 0 0 0 rgba(217, 4, 41, 0.6); }
+    70% { box-shadow: 0 0 0 8px rgba(217, 4, 41, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(217, 4, 41, 0); }
+}
+
+.tap-scale:active {
+    transform: scale(0.97);
+}
+
+/* Slim scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #E6E4DE; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #C9C6BE; }
+
+/* Grid pattern bg */
+.grid-bg {
+    background-image:
+        linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
